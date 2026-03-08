@@ -1,4 +1,6 @@
-# DentalSNN 🦷⚡
+# DentAISNN 🦷⚡
+
+> **[繁體中文版 README](README_zh-TW.md)**
 
 **A Hybrid ANN-SNN Framework for Dental Radiograph Classification Using Adaptive-Threshold Ternary Spiking Neurons**
 
@@ -10,7 +12,7 @@
 
 ## Overview
 
-DentalSNN is a hybrid architecture that combines a pretrained ResNet-18 stem (ANN) with novel **Adaptive-Threshold Ternary Spiking Neurons** (AT-TernaryNode) for energy-efficient dental image classification. The model emits ternary spikes `{0, 1, 2}` instead of traditional binary spikes, enabling richer information encoding with fewer timesteps.
+DentAISNN is a hybrid architecture that combines a pretrained ResNet-18 stem (ANN) with novel **Adaptive-Threshold Ternary Spiking Neurons** (AT-TernaryNode) for energy-efficient dental image classification. The model emits ternary spikes `{0, 1, 2}` instead of traditional binary spikes, enabling richer information encoding with fewer timesteps.
 
 ### Key Features
 
@@ -51,8 +53,8 @@ Input Image (224×224×3)
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/DentalSNN.git
-cd DentalSNN
+git clone https://github.com/EddyChang051816/DentAISNN.git
+cd DentAISNN
 pip install -r requirements.txt
 ```
 
@@ -123,7 +125,7 @@ python -m utils.visualize --log outputs/training_log.xlsx --save curve.png
 ## Project Structure
 
 ```
-DentalSNN/
+DentAISNN/
 ├── configs/
 │   ├── __init__.py
 │   └── default.py          # Hyperparameters & paths
@@ -178,11 +180,11 @@ Total loss = $\mathcal{L}_{CE} + \lambda \sum_l \bar{s}_l$, where $\bar{s}_l$ is
 If you find this work useful, please consider citing:
 
 ```bibtex
-@misc{dentalsnn2025,
-  title   = {DentalSNN: Hybrid ANN-SNN for Dental Radiograph Classification},
-  author  = {Your Name},
+@misc{dentaisnn2025,
+  title   = {DentAISNN: Hybrid ANN-SNN for Dental Radiograph Classification},
+  author  = {Li-Hsin Chang},
   year    = {2025},
-  url     = {https://github.com/<your-username>/DentalSNN}
+  url     = {https://github.com/EddyChang051816/DentAISNN}
 }
 ```
 
