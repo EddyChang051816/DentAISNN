@@ -149,27 +149,29 @@ DentAISNN/
 
 ### AT-Ternary Neuron
 
-The neuron maintains a membrane potential $v$ and fires ternary spikes:
+The neuron maintains a membrane potential *v* and fires ternary spikes:
 
 $$
-s = \begin{cases}
-0, & v \le v_{\theta_1} \\
-1, & v_{\theta_1} < v \le v_{\theta_2} \\
-2, & v > v_{\theta_2}
-\end{cases}
+s = \begin{cases} 0, & v \le v\_{\theta\_1} \\\ 1, & v\_{\theta\_1} < v \le v\_{\theta\_2} \\\ 2, & v > v\_{\theta\_2} \end{cases}
 $$
 
-where $v_{\theta_1} = v_{base} \cdot \sigma(\text{threshold\_scale})$ is adaptive per channel and $v_{\theta_2} = \beta \cdot v_{\theta_1}$.
+where $v\_{\theta\_1} = v\_{\rm base} \cdot \sigma(w\_{\rm scale})$ is adaptive per channel and $v\_{\theta\_2} = \beta \cdot v\_{\theta\_1}$.
 
 **Surrogate gradient** for backpropagation through the non-differentiable threshold:
 
 $$
-\frac{\partial s}{\partial v} \approx \sum_{i \in \{1,2\}} \frac{\alpha}{2(1 + \alpha|v - v_{\theta_i}|)^2}
+\frac{\partial s}{\partial v} \approx \sum\_{i \in \\{1,2\\}} \frac{\alpha}{2(1 + \alpha \| v - v\_{\theta\_i} \|)^2}
 $$
 
 ### Energy Regularisation
 
-Total loss = $\mathcal{L}_{CE} + \lambda \sum_l \bar{s}_l$, where $\bar{s}_l$ is the mean spike rate of layer $l$.
+Total loss:
+
+$$
+\mathcal{L} = \mathcal{L}\_{\rm CE} + \lambda \sum\_l \bar{s}\_l
+$$
+
+where $\bar{s}\_l$ is the mean spike rate of layer *l*.
 
 ## Results
 

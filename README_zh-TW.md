@@ -149,27 +149,29 @@ DentAISNN/
 
 ### AT-Ternary 神經元
 
-神經元維護膜電位 $v$，並發放三元脈衝：
+神經元維護膜電位 *v*，並發放三元脈衝：
 
 $$
-s = \begin{cases}
-0, & v \le v_{\theta_1} \\
-1, & v_{\theta_1} < v \le v_{\theta_2} \\
-2, & v > v_{\theta_2}
-\end{cases}
+s = \begin{cases} 0, & v \le v\_{\theta\_1} \\\ 1, & v\_{\theta\_1} < v \le v\_{\theta\_2} \\\ 2, & v > v\_{\theta\_2} \end{cases}
 $$
 
-其中 $v_{\theta_1} = v_{base} \cdot \sigma(\text{threshold\_scale})$ 為逐通道自適應閾值，$v_{\theta_2} = \beta \cdot v_{\theta_1}$。
+其中 $v\_{\theta\_1} = v\_{\rm base} \cdot \sigma(w\_{\rm scale})$ 為逐通道自適應閾值，$v\_{\theta\_2} = \beta \cdot v\_{\theta\_1}$。
 
 **代理梯度**用於反向傳播通過不可微分的閾值函數：
 
 $$
-\frac{\partial s}{\partial v} \approx \sum_{i \in \{1,2\}} \frac{\alpha}{2(1 + \alpha|v - v_{\theta_i}|)^2}
+\frac{\partial s}{\partial v} \approx \sum\_{i \in \\{1,2\\}} \frac{\alpha}{2(1 + \alpha \| v - v\_{\theta\_i} \|)^2}
 $$
 
 ### 能耗正則化
 
-總損失 = $\mathcal{L}_{CE} + \lambda \sum_l \bar{s}_l$，其中 $\bar{s}_l$ 為第 $l$ 層的平均脈衝發放率。
+總損失：
+
+$$
+\mathcal{L} = \mathcal{L}\_{\rm CE} + \lambda \sum\_l \bar{s}\_l
+$$
+
+其中 $\bar{s}\_l$ 為第 *l* 層的平均脈衝發放率。
 
 ## 實驗結果
 
