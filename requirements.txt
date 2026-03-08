@@ -1,0 +1,7 @@
+torch>=2.0
+torchvision>=0.15
+spikingjelly>=0.0.0.0.14
+pandas>=1.5
+openpyxl>=3.0
+matplotlib>=3.6
+Pillow>=9.0
